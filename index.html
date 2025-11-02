@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Work. Unlocked. — Local job leads for tradespeople</title>
+  <meta name="description" content="Earn points, unlock verified local jobs, and grow your trade. Simple memberships and pay-per-unlock leads — built for tradespeople." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#F7FAFC; --card:#FFFFFF; --muted:#6B7280;
+      --accent:#0B74FF; --accent-600:#065FD6; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;}
+    body{margin:0;background:var(--bg);color:#0f172a;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
+    .container{max-width:1100px;margin:0 auto;padding:24px;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:10px 0;}
+    .logo{font-weight:800;letter-spacing:-0.5px;color:var(--accent);font-size:1.05rem;}
+    nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-weight:600;}
+    .hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;padding:36px 12px;}
+    .hero-inner{background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));padding:28px;border-radius:12px;box-shadow:0 6px 22px rgba(7,23,48,0.06);display:flex;flex-direction:column;gap:18px;}
+    h1{font-size:2.25rem;margin:0;line-height:1.03;}
+    p.lead{margin:0;color:var(--muted);font-size:1rem;}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;border:0;font-weight:700;cursor:pointer;}
+    .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(11,116,255,0.18);}
+    .btn-light{background:transparent;color:var(--accent);border:1px solid rgba(11,116,255,0.12);}
+    /* Cards & grid */
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;}
+    .card{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 4px 14px rgba(9,18,28,0.04);border:1px solid rgba(15,23,42,0.03);}
+    .muted{color:var(--muted);font-size:0.95rem;}
+    .plan-title{font-weight:700;font-size:1.05rem;margin-bottom:6px;}
+    .points-big{font-size:1.75rem;font-weight:800;color:var(--accent);}
+    /* Jobs */
+    .jobs{margin-top:28px;display:grid;gap:12px;}
+    .job-card{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border-radius:8px;background:#fff;border:1px solid rgba(15,23,42,0.03);}
+    .job-left{display:flex;flex-direction:column;gap:6px;}
+    .job-title{font-weight:700;}
+    .job-meta{color:var(--muted);font-size:0.92rem;}
+    .badge{padding:6px 10px;border-radius:999px;font-weight:700;background:#F1F8FF;color:var(--accent);border:1px solid rgba(11,116,255,0.06);font-size:0.9rem;}
+    .lock-bubble{background:#FFF7ED;color:#92400E;padding:6px 10px;border-radius:999px;font-weight:700;border:1px solid rgba(148,64,14,0.08);}
+    .small{font-size:0.85rem;color:var(--muted);}
+    /* Modal */
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:40;}
+    .modal{background:var(--card);padding:20px;border-radius:10px;max-width:480px;width:100%;box-shadow:0 20px 40px rgba(2,6,23,0.2);}
+    .modal h3{margin:0;font-size:1.1rem;}
+    .modal p{margin:8px 0;color:var(--muted);}
+    .wallet{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:8px;background:linear-gradient(90deg,#f0f8ff,#fff);border:1px solid rgba(11,116,255,0.06);}
+    footer{margin-top:48px;padding:22px 0;color:var(--muted);font-size:0.95rem;border-top:1px solid rgba(15,23,42,0.03);}
+    /* Responsive */
+    @media (max-width:880px){
+      .grid-3{grid-template-columns:repeat(2,1fr);}
+    }
+    @media (max-width:640px){
+      .hero{padding:16px;}
+      .grid-3{grid-template-columns:1fr;}
+      h1{font-size:1.6rem;}
+      header nav a{display:none;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="page-root">
+    <header role="banner" aria-label="Top">
+      <div class="logo">Work. Unlocked.</div>
+      <nav role="navigation" aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="#plans">Memberships</a>
+        <a href="#jobs">Jobs</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Hero">
+        <div class="hero-inner" role="region" aria-labelledby="hero-title">
+          <div>
+            <h1 id="hero-title">Work. Unlocked.</h1>
+            <p class="lead">Earn points, unlock verified local jobs, and grow your trade. Simple memberships, fair fees — get the leads you want in your borough.</p>
+          </div>
+
+          <div class="cta-row">
+            <button class="btn btn-primary" id="cta-get-started" onclick="openPlans()" aria-controls="plans">Get started — join</button>
+            <button class="btn btn-light" onclick="scrollToJobs()" aria-controls="jobs">Browse jobs</button>
+          </div>
+
+          <div class="muted small">Top picks: <strong>Work. Unlocked.</strong> — <em>Your next job — one unlock away.</em></div>
+        </div>
+
+        <!-- quick highlights -->
+        <div style="display:flex;gap:12px;margin-top:6px;">
+          <div class="card" style="flex:1;">
+            <div class="plan-title">Easy onboarding</div>
+            <div class="muted small">Sign up with phone or email, select trades & boroughs — get matched fast.</div>
+          </div>
+          <div class="card" style="flex:1;">
+            <div class="plan-title">Points & unlocks</div>
+            <div class="muted small">Monthly points from your membership and top-up packs let you unlock full client details.</div>
+          </div>
+          <div class="card" style="flex:1;">
+            <div class="plan-title">Verified leads</div>
+            <div class="muted small">Jobs are posted by real consumers and moderated to reduce spam.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Membership plans -->
+      <section id="plans" aria-labelledby="plans-title" style="margin-top:28px;">
+        <h2 id="plans-title" style="margin:0 0 12px 0;">Membership plans</h2>
+        <p class="muted small" style="margin:0 0 14px 0;">Choose a plan that fits your trade — each plan grants monthly points and a signup bonus.</p>
+
+        <div class="grid-3" role="list">
+          <div class="card" role="listitem" aria-label="Starter plan">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="plan-title">Starter</div>
+                <div class="muted small">Great to try the platform</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:800;">£9.99 / mo</div>
+                <div class="small muted">50 pts signup + 30 pts/mo</div>
+              </div>
+            </div>
+            <div style="margin-top:12px;"><button class="btn btn-primary" onclick="subscribe('Starter',50,30)">Choose Starter</button></div>
+          </div>
+
+          <div class="card" role="listitem" aria-label="Pro plan">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="plan-title">Pro</div>
+                <div class="muted small">Best value for part-timers</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:800;">£29.99 / mo</div>
+                <div class="small muted">200 pts signup + 150 pts/mo</div>
+              </div>
+            </div>
+            <div style="margin-top:12px;"><button class="btn btn-primary" onclick="subscribe('Pro',200,150)">Choose Pro</button></div>
+          </div>
+
+          <div class="card" role="listitem" aria-label="Pro Plus plan">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="plan-title">Pro+</div>
+                <div class="muted small">For busy tradespeople</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:800;">£59.99 / mo</div>
+                <div class="small muted">400 pts signup + 300 pts/mo</div>
+              </div>
+            </div>
+            <div style="margin-top:12px;"><button class="btn btn-primary" onclick="subscribe('Pro+',400,300)">Choose Pro+</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Points wallet & jobs -->
+      <section id="jobs" aria-labelledby="jobs-title" style="margin-top:28px;">
+        <h2 id="jobs-title" style="margin:0 0 6px 0;">Jobs near you</h2>
+        <p class="muted small">Sample jobs — unlock full details using points from your plan or top-up packs.</p>
+
+        <div style="margin-top:14px; display:flex; gap:12px; align-items:center;">
+          <div class="wallet" style="flex:1;">
+            <div>
+              <div class="small">Points Wallet</div>
+              <div class="points-big" id="wallet-balance">0</div>
+            </div>
+            <div>
+              <button class="btn btn-light" onclick="topUpPrompt()">Top up</button>
+              <button class="btn btn-primary" style="margin-left:8px;" onclick="openPlans()">Upgrade</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="jobs" role="list" aria-live="polite" style="margin-top:12px;">
+          <!-- Example job 1 -->
+          <div class="job-card" role="article" aria-label="Job: Kitchen sink leak">
+            <div class="job-left">
+              <div class="job-title">Kitchen sink leak</div>
+              <div class="job-meta">Plumber • Hackney • £120–£200 • Posted 2 days ago</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="badge small" aria-hidden="true">Preview</div>
+              <div class="lock-bubble small" id="job1-cost" aria-hidden="true">Unlock for 20 pts</div>
+              <button class="btn btn-primary" onclick="attemptUnlock('job1',20,'Kitchen sink leak')">Unlock</button>
+            </div>
+          </div>
+
+          <!-- Example job 2 -->
+          <div class="job-card" role="article" aria-label="Job: Bathroom tile replacement">
+            <div class="job-left">
+              <div class="job-title">Bathroom tile replacement</div>
+              <div class="job-meta">Tiler • Hackney • £180–£300 • Posted 1 day ago</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="badge small">Preview</div>
+              <div class="lock-bubble small" id="job2-cost" aria-hidden="true">Unlock for 35 pts</div>
+              <button class="btn btn-primary" onclick="attemptUnlock('job2',35,'Bathroom tile replacement')">Unlock</button>
+            </div>
+          </div>
+
+          <!-- Example job 3 -->
+          <div class="job-card" role="article" aria-label="Job: Rewire single room">
+            <div class="job-left">
+              <div class="job-title">Rewire single room</div>
+              <div class="job-meta">Electrician • Hackney • £250–£400 • Posted 5 hours ago</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="badge small">Preview</div>
+              <div class="lock-bubble small" id="job3-cost" aria-hidden="true">Unlock for 50 pts</div>
+              <button class="btn btn-primary" onclick="attemptUnlock('job3',50,'Rewire single room')">Unlock</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer role="contentinfo">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+          <div style="max-width:640px;">
+            <strong>Work. Unlocked.</strong> — Earn points. Unlock jobs. Build business. &nbsp;|&nbsp; <a href="#plans">Membership</a> • <a href="#jobs">Jobs</a> • <a href="#" onclick="alert('Privacy policy placeholder')">Privacy</a>
+          </div>
+          <div class="muted small">© <span id="year"></span> Work. Unlocked. — Built for tradespeople</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal template -->
+  <div id="modal-root" aria-hidden="true"></div>
+
+  <script>
+    // Small client-side demo logic (simulates wallet + unlocks)
+    (function(){
+      const balanceEl = document.getElementById('wallet-balance');
+      const yearEl = document.getElementById('year');
+      yearEl.textContent = new Date().getFullYear();
+
+      // Simulated persistent wallet in localStorage
+      const STORAGE_KEY = 'wu_wallet_balance';
+      const UNLOCKS_KEY = 'wu_unlocked_jobs';
+      function getBalance(){
+        return parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
+      }
+      function setBalance(n){
+        localStorage.setItem(STORAGE_KEY, String(n));
+        balanceEl.textContent = n;
+      }
+      function getUnlocked(){
+        try{ return JSON.parse(localStorage.getItem(UNLOCKS_KEY) || '[]'); } catch(e){ return []; }
+      }
+      function addUnlocked(jobId){
+        const arr = getUnlocked();
+        if(!arr.includes(jobId)){
+          arr.push(jobId);
+          localStorage.setItem(UNLOCKS_KEY, JSON.stringify(arr));
+        }
+      }
+      function hasUnlocked(jobId){
+        return getUnlocked().includes(jobId);
+      }
+
+      // Initialize display
+      setBalance(getBalance());
+
+      // Actions
+      window.topUpPrompt = function(){
+        const pack = prompt("Buy points pack — example: type 100 to buy 100 pts for demo (no payment). Enter number of points to add:");
+        const n = parseInt(pack,10);
+        if(Number.isFinite(n) && n>0){
+          setBalance(getBalance()+n);
+          alert('Top-up successful: +' + n + ' pts');
+        }
+      };
+
+      window.subscribe = function(planName, signupPoints, monthlyPoints){
+        const confirmMsg = `Subscribe to ${planName} (demo) — signup bonus: ${signupPoints} pts\\n(For demo this will add signup points to your wallet.) Continue?`;
+        if(confirm(confirmMsg)){
+          setBalance(getBalance()+signupPoints);
+          alert(planName + ' activated (demo). You got ' + signupPoints + ' pts.');
+        }
+      };
+
+      function showModal(htmlContent){
+        const root = document.getElementById('modal-root');
+        root.innerHTML = `
+          <div class="modal-backdrop" role="dialog" aria-modal="true">
+            <div class="modal">${htmlContent}</div>
+          </div>
+        `;
+        root.setAttribute('aria-hidden','false');
+      }
+      function closeModal(){
+        const root = document.getElementById('modal-root');
+        root.innerHTML = '';
+        root.setAttribute('aria-hidden','true');
+      }
+
+      window.openPlans = function(){ document.querySelector('#plans').scrollIntoView({behavior:'smooth'}); };
+      window.scrollToJobs = function(){ document.querySelector('#jobs').scrollIntoView({behavior:'smooth'}); };
+
+      window.attemptUnlock = function(jobId, cost, jobTitle){
+        if(hasUnlocked(jobId)){
+          showModal(`<h3>Already unlocked</h3><p>You already unlocked <strong>${jobTitle}</strong>. Contact info is visible in your dashboard (demo).</p><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;"><button class="btn btn-light" onclick="closeModal()">Close</button></div>`);
+          return;
+        }
+        // Show confirm modal
+        showModal(`
+          <h3>Unlock "${escapeHtml(jobTitle)}"</h3>
+          <p class="small">Unlocking reveals the client's full details and address. This costs <strong>${cost} pts</strong>.</p>
+          <div style="margin-top:12px;">
+            <div class="wallet" style="margin-bottom:10px;">
+              <div><div class="small">Your points</div><div style="font-weight:800;font-size:1.4rem;">${getBalance()}</div></div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-light" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmUnlock('${jobId}', ${cost}, '${escapeJs(jobTitle)}')">Confirm unlock</button>
+              </div>
+            </div>
+            <div class="small muted">Tip: Top up points if you have insufficient balance.</div>
+          </div>
+        `);
+      };
+
+      window.confirmUnlock = function(jobId, cost, jobTitle){
+        const current = getBalance();
+        if(current < cost){
+          const need = cost - current;
+          if(confirm(`You need ${need} more points. Top up now?`)){
+            closeModal();
+            topUpPrompt();
+            return;
+          } else {
+            return;
+          }
+        }
+        // Deduct & mark unlocked
+        setBalance(current - cost);
+        addUnlocked(jobId);
+        closeModal();
+        alert(`Unlocked "${jobTitle}" — contact details revealed (demo).`);
+        // Update UI: mark job as unlocked
+        const costEl = document.getElementById(jobId + '-cost');
+        if(costEl) costEl.textContent = 'Unlocked';
+        // Optionally disable the unlock button
+        // (Find buttons by onclick attribute matching jobId)
+        setTimeout(() => {
+          document.querySelectorAll('.job-card').forEach(card => {
+            // update label if unlocked
+            const btn = card.querySelector('button');
+            if(btn && btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(jobId)){
+              btn.textContent = 'View details';
+              btn.disabled = true;
+            }
+          });
+        }, 200);
+      };
+
+      // Helpers to escape strings inside HTML & JS
+      function escapeHtml(s){ return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+      function escapeJs(s){ return String(s).replace(/'/g, "\\'").replace(/"/g,'\\"'); }
+
+      // On load, mark unlocked jobs in UI
+      (function markUnlocked(){
+        const unlocked = getUnlocked();
+        unlocked.forEach(id => {
+          const el = document.getElementById(id + '-cost');
+          if(el) el.textContent = 'Unlocked';
+          document.querySelectorAll('.job-card').forEach(card => {
+            const btn = card.querySelector('button');
+            if(btn && btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(id)){
+              btn.textContent = 'View details';
+              btn.disabled = true;
+            }
+          });
+        });
+      })();
+
+    })();
+  </script>
+</body>
+</html>
